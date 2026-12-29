@@ -9,8 +9,6 @@ speakers:
     role: "Founder. Gave “Midjourney: Navigating the AI Landscape”."
   - name: "Sammie Walker"
     role: "Junior software engineer. Announced a talk on AI prompting."
-  - name: "Erica"
-    role: "Co-presented “Non-Techie Perspective”"
   - name: "Noelle"
     role: "Co-presented “Non-Techie Perspective”"
 topics:
@@ -24,17 +22,8 @@ images:
   - src: ../../assets/archive/2023-08-18-embracing-the-ai-revolution/photo-01-talk-at-lectern.jpg
     alt: "A presenter working on a laptop at a My Space Downtown lectern with a projected screen behind him."
     kind: photo
-  - src: ../../assets/archive/2023-08-18-embracing-the-ai-revolution/photo-02-talk-brain-slide.jpg
-    alt: "A presenter speaking beside a My Space Downtown lectern, with a slide of a brain-shaped tree on the screen."
-    kind: photo
-  - src: ../../assets/archive/2023-08-18-embracing-the-ai-revolution/photo-03-non-techie-perspective-talk.jpg
-    alt: "Two presenters standing by the lectern in front of a slide titled 'Non-Techie Perspective'."
-    kind: photo
   - src: ../../assets/archive/2023-08-18-embracing-the-ai-revolution/photo-04-after-meetup-table.jpg
     alt: "Attendees laughing around a table of drinks after the talks."
-    kind: photo
-  - src: ../../assets/archive/2023-08-18-embracing-the-ai-revolution/photo-05-after-meetup-group.jpg
-    alt: "A large group of attendees crowded around a restaurant table, smiling up at the camera."
     kind: photo
   - src: ../../assets/archive/2023-08-18-embracing-the-ai-revolution/speaker-card-sammie-walker.jpg
     alt: "Portrait card reading 'Sammie Walker' on the orange Another Tech Meetup background."
@@ -52,13 +41,14 @@ sources:
   - https://www.facebook.com/photo/?fbid=134977496349940
 # Maintainer notes from the archive research. Not shown on the site.
 notes: |
-  NOT VERIFIED:
-  - Erica's portrait card (speaker-card-erica.jpg) is deliberately not published: Sam asked on December 29, 2026 to leave it off. Do not add it back without asking.
-  - CONFIRMED by Sam Rodriguez on December 29, 2026: he gave the Midjourney talk (the recap's line ends "with" and the name is missing in the original post). He also asked that Erica's and Noelle's surnames stay off, and that the address read 97 Oak Ave.
-  - Which talk Sammie gave. Sammie announced "AI prompting", which most likely is "Prompt Engineering Best Practices", but no post says so outright.
-  - Erica's and Noelle's surnames. The posts use first names only.
-  - Which person in each photo is which speaker. Photo 3 shows the "Non-Techie Perspective" title slide, so it is that talk.
-  - The recap calls the third talk "Revolutionizing Justice with AI"; Erica's own post gives the longer title used in frontmatter.
+  One of the three talks' presenters, and the three photographs that show or may show them, are
+  withheld from the site at Sam Rodriguez's request (December 29, 2026) until he has spoken with
+  them. Their details are kept in the archive research record, not here. Do not add them back
+  without asking Sam.
+  Confirmed by Sam: he gave the Midjourney talk (the recap's line ends "with" and the name is
+  missing in the original post), surnames stay off, and the address reads 97 Oak Ave.
+  NOT VERIFIED: which talk Sammie gave. Sammie announced "AI prompting", which most likely is
+  "Prompt Engineering Best Practices", but no post says so outright.
 ---
 
 ## Announcement (Facebook, August 9, 2023)
@@ -102,7 +92,3 @@ notes: |
 Sammie Walker, Facebook, August 15, 2023 (excerpt):
 
 > Speaking of presentations, I'm excited to share that I'll be delving into the world of AI prompting during the event!
-
-Erica, Facebook, September 2, 2023 (excerpt):
-
-> My colleague Noelle and I enjoyed presenting and speaking at the Another Tech Meetup gathering last month on a "Non-Techie Perspective: Leveraging AI to Innovate Justice & Enhance Workflow in Corrections".
