@@ -1,0 +1,64 @@
+---
+import { site } from '../data/site';
+---
+
+<ul class="social" role="list">
+  {
+    site.social.map((item) => (
+      <li>
+        <a href={item.url} rel="me noopener">
+          <span class="name">{item.label}</span>
+          <span class="handle">{item.handle}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .social {
+    display: grid;
+    gap: 0;
+  }
+
+  a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.5rem;
+    padding-block: 0.7rem;
+    border-top: var(--rule) solid var(--ink);
+    text-decoration: none;
+  }
+
+  li:last-child a {
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .name {
+    font-size: var(--step-2);
+    font-weight: 900;
+    font-stretch: 140%;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .name::after {
+    content: ' ↗';
+    font-stretch: 100%;
+  }
+
+  .handle {
+    font-weight: 600;
+  }
+
+  a:hover .name {
+    font-stretch: 150%;
+  }
+
+  .name {
+    transition: font-stretch 0.25s ease;
+  }
+</style>

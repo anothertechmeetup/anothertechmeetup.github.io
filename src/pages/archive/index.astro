@@ -1,0 +1,85 @@
+---
+import ArchiveRow from '../../components/ArchiveRow.astro';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { entryYear, getArchive } from '../../lib/archive';
+
+const archive = await getArchive();
+const years = [...new Set(archive.map(entryYear))];
+---
+
+<Base
+  title="Archive"
+  description="Every past Another Tech Meetup since 2023: dates, venues, talks, speakers, photographs and flyers, gathered from the community's original posts."
+>
+  <div class="wrap page-head">
+    <h1 class="headline">Every meetup so far.</h1>
+    <p class="lede">
+      Talks, demos, table topics and tacos. This is the record of Another Tech Meetup since the
+      first one in July 2023, put together from our original posts.
+    </p>
+  </div>
+
+  {
+    archive.length === 0 ? (
+      <section class="section wrap">
+        <p class="lede">The archive is being put together. Check back soon.</p>
+      </section>
+    ) : (
+      years.map((year) => (
+        <section class="section wrap" aria-labelledby={`year-${year}`}>
+          <h2 id={`year-${year}`} class="year display">
+            {year}
+          </h2>
+          <ol class="list" role="list">
+            {archive.filter((entry) => entryYear(entry) === year).map((entry) => <ArchiveRow {entry} />)}
+          </ol>
+        </section>
+      ))
+    )
+  }
+
+  <section class="section wrap" aria-labelledby="more-title">
+    <div class="section-head">
+      <h2 id="more-title" class="label">More from the early days</h2>
+    </div>
+    <div class="prose">
+      <p>
+        In {site.interview.year}, {site.interview.publisher} interviewed founder Sam Rodriguez about
+        starting the group.
+      </p>
+      <p class="links">
+        <a class="arrow-link" href={site.interview.url}>Read the interview</a>
+        <a class="arrow-link" href="/photos/">Photos and flyers</a>
+      </p>
+      <p class="small">
+        Were you there? If you have photographs or details we are missing,
+        <a href="/get-involved/">get in touch</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .year {
+    font-size: clamp(4rem, 20vw, 20rem);
+    color: transparent;
+    -webkit-text-stroke: clamp(2px, 0.35vw, 6px) var(--ink);
+    margin-bottom: clamp(0.5rem, 2vw, 1.5rem);
+    margin-left: -0.04em;
+  }
+
+  .list {
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+  }
+
+  .small {
+    font-size: 0.95rem;
+  }
+</style>

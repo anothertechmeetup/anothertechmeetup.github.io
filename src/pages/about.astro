@@ -1,0 +1,226 @@
+---
+import Photo from '../components/Photo.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import Base from '../layouts/Base.astro';
+import { hostCardImage } from '../data/brand';
+import { site } from '../data/site';
+---
+
+<Base
+  title="About"
+  description="Another Tech Meetup is an independent technology community founded in Panama City, Florida, in 2023. Open to everyone, regardless of technical experience."
+>
+  <div class="wrap page-head">
+    <h1 class="headline">You don't have to work in technology to be curious about it.</h1>
+    <p class="lede">
+      Another Tech Meetup is an independent technology community, founded in Panama City, Florida,
+      in 2023. It is open to everyone, regardless of technical experience.
+    </p>
+  </div>
+
+  <section class="section wrap" aria-labelledby="why-title">
+    <div class="section-head">
+      <h2 id="why-title" class="label">Why we meet</h2>
+    </div>
+    <ul class="values display" role="list">
+      <li>Curiosity</li>
+      <li class="outline">Knowledge sharing</li>
+      <li>Experimentation</li>
+      <li class="outline">Conversation</li>
+      <li>Community</li>
+    </ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="words-title">
+    <div class="section-head">
+      <h2 id="words-title" class="label">In our own words</h2>
+      <p class="label">From 2023</p>
+    </div>
+    <div class="split">
+      <div class="portrait">
+        <Photo
+          src={hostCardImage}
+          alt='Portrait card reading "Sam Rodriguez" on the orange Another Tech Meetup background.'
+          caption="Sam Rodriguez, founder. Posted August 5, 2023."
+          sizes="(min-width: 52rem) 28vw, 70vw"
+        />
+      </div>
+      <div class="quotes">
+        <figure>
+          <blockquote class="statement">
+            <p>
+              This event is for anyone out there who's interested in technology even if you don't
+              know where to start.
+            </p>
+          </blockquote>
+          <figcaption>
+            Sam Rodriguez, founder,
+            <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0rqvX1c68KK6kuERcYibaTJmhJjqhu2JyzFZ5PYEqEAhBN5NpsiZzKxAaGBM7ibPml&id=100095130699633">August 5, 2023</a>
+          </figcaption>
+        </figure>
+        <figure>
+          <blockquote>
+            <p>
+              Our vision at ATM is simple: Inspiring knowledge sharing, empowering tech
+              enthusiasts, and creating a vibrant tech community with valuable networking
+              opportunities.
+            </p>
+          </blockquote>
+          <figcaption>
+            Vision statement,
+            <a href="https://www.instagram.com/anothertechmeetup/p/CvsPKuktZei/">August 8, 2023</a>
+          </figcaption>
+        </figure>
+        <figure>
+          <blockquote>
+            <p>
+              Whether you're a seasoned tech aficionado or simply dipping your toes into the
+              digital waters, you're welcome here.
+            </p>
+          </blockquote>
+          <figcaption>
+            Sammie Walker,
+            <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0kZbfyWHyGxdfCrncoxXngZZFeyNftkX93SQZHjrdXDymkAghy9vH5xTgN58HVKvjl&id=100095130699633">August 15, 2023</a>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="story-title">
+    <div class="section-head">
+      <h2 id="story-title" class="label">The story so far</h2>
+    </div>
+    <ol class="story" role="list">
+      <li>
+        <p class="year display">2023</p>
+        <div class="prose">
+          <p>
+            The first meetup happens in July. Through the rest of the year the group gathers at My
+            Space Downtown in Panama City: an evening of talks and demos on AI, a table topics
+            night, and talks from Grunt and Chaos Audio about getting a product off the ground.
+            More than once the night ends with tacos at El Weirdo. December brings an ugly
+            Christmas sweater edition.
+          </p>
+        </div>
+      </li>
+      <li>
+        <p class="year display">2024</p>
+        <div class="prose">
+          <p>
+            After a long hiatus, the meetup comes back in September for an open mic night of
+            lightning talks.
+          </p>
+        </div>
+      </li>
+      <li>
+        <p class="year display outline">2027</p>
+        <div class="prose">
+          <p>
+            We return with a new rhythm: three seasonal gatherings a year, in Spring, Summer and
+            Fall. We take winters off.
+          </p>
+          <p><a class="arrow-link" href="/meetups/">Upcoming meetups</a></p>
+        </div>
+      </li>
+    </ol>
+    <p class="more"><a class="arrow-link" href="/archive/">See every past meetup</a></p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="press-title">
+    <div class="section-head">
+      <h2 id="press-title" class="label">The {site.interview.year} interview</h2>
+      <p class="label">{site.interview.publisher}</p>
+    </div>
+    <div class="prose">
+      <p>
+        In {site.interview.year}, {site.interview.publisher} featured founder Sam Rodriguez on its
+        blog in a piece by {site.interview.author}. In it he talks about building up a group of
+        local tech people through Another Tech Meetup, which was then meeting every month in the
+        event space at My Space Downtown.
+      </p>
+      <p><a class="arrow-link" href={site.interview.url}>Read “{site.interview.title}”</a></p>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="follow-title">
+    <div class="section-head">
+      <h2 id="follow-title" class="label">Find us</h2>
+    </div>
+    <SocialLinks />
+  </section>
+</Base>
+
+<style>
+  .values {
+    font-size: clamp(1.4rem, 7.1vw, 9rem);
+    line-height: 0.9;
+    font-stretch: 125%;
+  }
+
+  .outline {
+    color: transparent;
+    -webkit-text-stroke: clamp(1.5px, 0.25vw, 4px) var(--ink);
+  }
+
+  .portrait {
+    max-width: 22rem;
+  }
+
+  .quotes {
+    display: grid;
+    gap: clamp(1.8rem, 4vw, 3rem);
+    align-content: start;
+  }
+
+  blockquote {
+    margin: 0;
+  }
+
+  blockquote:not(.statement) {
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.2;
+    max-width: 26em;
+  }
+
+  blockquote p::before {
+    content: '“';
+  }
+
+  blockquote p::after {
+    content: '”';
+  }
+
+  figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .story {
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .story li {
+    display: grid;
+    gap: 0.5rem 2rem;
+    border-top: var(--rule) solid var(--ink);
+    padding-block: clamp(1rem, 2.5vw, 1.8rem);
+  }
+
+  @media (min-width: 52rem) {
+    .story li {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+    }
+  }
+
+  .year {
+    font-size: clamp(3rem, 8.4vw, 8rem);
+  }
+
+  .more {
+    margin-top: 1.8rem;
+  }
+</style>

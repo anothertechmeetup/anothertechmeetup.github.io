@@ -1,0 +1,80 @@
+---
+import { entryDate, type ArchiveEntry } from '../lib/archive';
+import { formatDate, isoDate } from '../lib/dates';
+
+interface Props {
+  entry: ArchiveEntry;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const date = entryDate(entry);
+const photos = data.images.filter((image) => image.kind === 'photo').length;
+const graphics = data.images.length - photos;
+const counts = [
+  photos && `${photos} ${photos === 1 ? 'photo' : 'photos'}`,
+  graphics && `${graphics} ${graphics === 1 ? 'graphic' : 'graphics'}`,
+].filter(Boolean);
+---
+
+<li>
+  <a href={`/archive/${entry.id}/`}>
+    <p class="when label">
+      {
+        data.date ? (
+          <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time>
+        ) : (
+          <span>{data.dateText ?? (date ? formatDate(date) : 'Date unknown')}</span>
+        )
+      }
+    </p>
+    <h3 class="title">{data.title}</h3>
+    <p class="meta">
+      {data.venue && <span>{data.venue}</span>}
+      {counts.length > 0 && <span>{counts.join(', ')}</span>}
+    </p>
+  </a>
+</li>
+
+<style>
+  a {
+    display: grid;
+    gap: 0.3rem 2rem;
+    padding-block: clamp(0.9rem, 2.2vw, 1.5rem);
+    border-top: var(--rule) solid var(--ink);
+    text-decoration: none;
+  }
+
+  @media (min-width: 52rem) {
+    a {
+      grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 18rem);
+      align-items: baseline;
+    }
+
+    .meta {
+      text-align: right;
+    }
+  }
+
+  .title {
+    font-size: var(--step-2);
+    font-weight: 900;
+    font-stretch: 130%;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-wrap: balance;
+    transition: font-stretch 0.3s ease;
+  }
+
+  a:hover .title {
+    font-stretch: 150%;
+  }
+
+  .meta {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+</style>

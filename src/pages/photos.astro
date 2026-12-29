@@ -1,0 +1,85 @@
+---
+import PhotoGrid from '../components/PhotoGrid.astro';
+import Base from '../layouts/Base.astro';
+import { brandGraphics } from '../data/brand';
+import { getArchive } from '../lib/archive';
+import { formatDate } from '../lib/dates';
+
+const archive = await getArchive();
+const withPhotos = archive
+  .map((entry) => ({ entry, photos: entry.data.images.filter((image) => image.kind === 'photo') }))
+  .filter((group) => group.photos.length > 0);
+const withGraphics = archive
+  .map((entry) => ({ entry, graphics: entry.data.images.filter((image) => image.kind === 'graphic') }))
+  .filter((group) => group.graphics.length > 0);
+
+const when = (entry: (typeof archive)[number]) =>
+  entry.data.date ? formatDate(entry.data.date) : (entry.data.dateText ?? '');
+---
+
+<Base
+  title="Photos"
+  description="Photographs, flyers and graphics from Another Tech Meetup gatherings in Panama City, Florida, since 2023."
+>
+  <div class="wrap page-head">
+    <h1 class="headline">Faces, flyers and tacos.</h1>
+    <p class="lede">
+      Photographs from our gatherings, and the flyers that announced them. Select any picture to
+      open it at full size.
+    </p>
+  </div>
+
+  {
+    withPhotos.map(({ entry, photos }) => (
+      <section class="section wrap" aria-labelledby={`photos-${entry.id}`}>
+        <div class="section-head">
+          <h2 id={`photos-${entry.id}`} class="label">
+            <a href={`/archive/${entry.id}/`}>{entry.data.title}</a>
+          </h2>
+          <p class="label">{when(entry)}</p>
+        </div>
+        <PhotoGrid items={photos} />
+      </section>
+    ))
+  }
+
+  <div class="wrap divider">
+    <h2 class="headline">Flyers and graphics</h2>
+  </div>
+
+  {
+    withGraphics.map(({ entry, graphics }) => (
+      <section class="section wrap" aria-labelledby={`graphics-${entry.id}`}>
+        <div class="section-head">
+          <h3 id={`graphics-${entry.id}`} class="label">
+            <a href={`/archive/${entry.id}/`}>{entry.data.title}</a>
+          </h3>
+          <p class="label">{when(entry)}</p>
+        </div>
+        <PhotoGrid items={graphics} size="small" />
+      </section>
+    ))
+  }
+
+  <section class="section wrap" aria-labelledby="brand-title">
+    <div class="section-head">
+      <h3 id="brand-title" class="label">From our social accounts</h3>
+      <p class="label">2023</p>
+    </div>
+    <PhotoGrid items={brandGraphics} size="small" />
+  </section>
+</Base>
+
+<style>
+  .section-head a {
+    text-decoration: none;
+  }
+
+  .section-head a:hover {
+    text-decoration: underline;
+  }
+
+  .divider {
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+  }
+</style>

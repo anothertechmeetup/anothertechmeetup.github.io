@@ -1,0 +1,13 @@
+---
+/**
+ * The full-page particle canvas from the original site. It is decorative, so it
+ * is hidden from assistive technology, and it persists across page navigations
+ * so the field keeps moving as visitors move around the site.
+ */
+---
+
+<canvas id="bg-canvas" aria-hidden="true" transition:persist="particle-field"></canvas>
+
+<script>
+  import '../scripts/particles';
+</script>

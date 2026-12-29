@@ -1,0 +1,61 @@
+---
+/** The three ways in. Plain columns of text: no cards. */
+const ways = [
+  {
+    title: 'Attend',
+    body: 'Come as you are. You do not need a tech job, a degree or a laptop. Dates for 2027 are still being set, and they will be posted here and on our social accounts first.',
+  },
+  {
+    title: 'Speak',
+    body: 'Show something you built, broke, learned or are still figuring out. A demo, a short talk or a question for the room all count. First-time speakers are welcome.',
+  },
+  {
+    title: 'Get involved',
+    body: 'Help plan a gathering, lend a hand on the night, offer a space or simply tell a friend. This community is run by the people who show up.',
+  },
+];
+---
+
+<ol class="ways" role="list">
+  {
+    ways.map((way, index) => (
+      <li>
+        <p class="label" aria-hidden="true">0{index + 1}</p>
+        <h3>{way.title}</h3>
+        <p>{way.body}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .ways {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  @media (min-width: 52rem) {
+    .ways {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  li {
+    border-top: var(--rule) solid var(--ink);
+    padding-top: 0.7rem;
+  }
+
+  h3 {
+    font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.2rem);
+    font-weight: 900;
+    font-stretch: 125%;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    margin-block: 0.6rem 0.9rem;
+  }
+
+  li > p:last-child {
+    max-width: 26em;
+  }
+</style>

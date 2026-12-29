@@ -1,0 +1,44 @@
+---
+import Photo from './Photo.astro';
+
+interface Item {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+}
+
+interface Props {
+  items: Item[];
+  /** `large` for photographs, `small` for flyers and graphics. */
+  size?: 'large' | 'small';
+}
+
+const { items, size = 'large' } = Astro.props;
+const sizes =
+  size === 'large'
+    ? '(min-width: 60rem) 48vw, 100vw'
+    : '(min-width: 60rem) 24vw, (min-width: 36rem) 32vw, 48vw';
+---
+
+<div class:list={['grid', size]}>
+  {items.map((item) => <Photo src={item.src} alt={item.alt} caption={item.caption} {sizes} />)}
+</div>
+
+<style>
+  /* CSS columns keep every picture at its own proportions. */
+  .grid {
+    column-gap: clamp(0.8rem, 2vw, 1.5rem);
+  }
+
+  .grid :global(.photo) {
+    margin-bottom: clamp(0.8rem, 2vw, 1.5rem);
+  }
+
+  .large {
+    columns: 2 22rem;
+  }
+
+  .small {
+    columns: 4 10rem;
+  }
+</style>
