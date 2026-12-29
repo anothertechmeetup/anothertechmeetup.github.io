@@ -1,0 +1,41 @@
+---
+import GetInvolved from '../components/GetInvolved.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Get involved"
+  description="Attend, speak or help run Another Tech Meetup, an independent technology community in Panama City, Florida. Open to everyone, whatever your experience."
+>
+  <div class="wrap page-head">
+    <h1 class="headline">Show up. Speak up. Pitch in.</h1>
+    <p class="lede">
+      Another Tech Meetup is independent and run by the people who come to it. There are three ways
+      to be part of it.
+    </p>
+  </div>
+
+  <section class="section wrap" aria-label="Ways to get involved">
+    <GetInvolved />
+  </section>
+
+  <section class="section wrap" aria-labelledby="reach-title">
+    <div class="section-head">
+      <h2 id="reach-title" class="label">Say hello</h2>
+      <p class="label">Message or email us</p>
+    </div>
+    <SocialLinks />
+    <p class="note">
+      Tell us what you would like to talk about, or how you would like to help, and we will take it
+      from there.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .note {
+    margin-top: 1.5rem;
+    max-width: var(--measure);
+  }
+</style>

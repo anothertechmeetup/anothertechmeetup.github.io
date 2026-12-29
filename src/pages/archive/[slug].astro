@@ -1,0 +1,309 @@
+---
+import { render } from 'astro:content';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import Base from '../../layouts/Base.astro';
+import { getArchive, type ArchiveEntry } from '../../lib/archive';
+import { formatDate, isoDate } from '../../lib/dates';
+
+export async function getStaticPaths() {
+  const archive = await getArchive();
+  return archive.map((entry, index) => ({
+    params: { slug: entry.id },
+    props: { entry, previous: archive[index - 1], next: archive[index + 1] },
+  }));
+}
+
+interface Props {
+  entry: ArchiveEntry;
+  previous?: ArchiveEntry;
+  next?: ArchiveEntry;
+}
+
+const { entry, previous, next } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const photos = data.images.filter((image) => image.kind === 'photo');
+const graphics = data.images.filter((image) => image.kind === 'graphic');
+const when = data.date ? formatDate(data.date, { weekday: true }) : data.dateText;
+const share = photos[0] ?? graphics[0];
+
+const sourceLabel = (url: string) => {
+  const host = new URL(url).hostname.replace(/^www\./, '');
+  if (host.includes('instagram')) return 'Instagram';
+  if (host.includes('facebook')) return url.includes('/events/') ? 'Facebook event' : 'Facebook';
+  return host;
+};
+
+const description = [
+  `${data.title}, an Another Tech Meetup gathering`,
+  when && `on ${data.date ? formatDate(data.date) : when}`,
+  data.venue && `at ${data.venue}`,
+]
+  .filter(Boolean)
+  .join(' ')
+  .concat('.');
+---
+
+<Base title={data.title} {description} type="article" image={share?.src.src} imageAlt={share?.alt}>
+  <article>
+    <header class="wrap page-head">
+      <p class="crumb label"><a href="/archive/">Archive</a></p>
+      <p class="when">
+        {data.date ? <time datetime={isoDate(data.date)}>{when}</time> : (when ?? 'Date unknown')}
+      </p>
+      <h1 class="headline">{data.title}</h1>
+    </header>
+
+    <div class="wrap body split">
+      <dl class="facts">
+        {
+          (when || data.time) && (
+            <div>
+              <dt class="label">When</dt>
+              <dd>
+                {when}
+                {data.time && <span class="line">{data.time}</span>}
+              </dd>
+            </div>
+          )
+        }
+        {
+          data.venue && (
+            <div>
+              <dt class="label">Where</dt>
+              <dd>
+                {data.venue}
+                {data.address && <span class="line">{data.address}</span>}
+              </dd>
+            </div>
+          )
+        }
+        {
+          data.speakers.length > 0 && (
+            <div>
+              <dt class="label">Speakers</dt>
+              <dd>
+                <ul role="list">
+                  {data.speakers.map((speaker) => (
+                    <li>
+                      <strong>{speaker.url ? <a href={speaker.url}>{speaker.name}</a> : speaker.name}</strong>
+                      {speaker.role && <span class="line">{speaker.role}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )
+        }
+        {
+          data.topics.length > 0 && (
+            <div>
+              <dt class="label">As announced</dt>
+              <dd>
+                <ul role="list">
+                  {data.topics.map((topic) => <li>{topic}</li>)}
+                </ul>
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+
+      <div class="words prose">
+        <Content />
+      </div>
+    </div>
+
+    {
+      photos.length > 0 && (
+        <section class="section wrap" aria-labelledby="photos-title">
+          <div class="section-head">
+            <h2 id="photos-title" class="label">Photographs</h2>
+            <p class="label">{photos.length}</p>
+          </div>
+          <PhotoGrid items={photos} />
+        </section>
+      )
+    }
+
+    {
+      graphics.length > 0 && (
+        <section class="section wrap" aria-labelledby="graphics-title">
+          <div class="section-head">
+            <h2 id="graphics-title" class="label">Flyers and graphics</h2>
+            <p class="label">{graphics.length}</p>
+          </div>
+          <PhotoGrid items={graphics} size="small" />
+        </section>
+      )
+    }
+
+    {
+      data.sources.length > 0 && (
+        <section class="section wrap" aria-labelledby="sources-title">
+          <div class="section-head">
+            <h2 id="sources-title" class="label">Original posts</h2>
+          </div>
+          <ul class="sources" role="list">
+            {data.sources.map((url, index) => (
+              <li>
+                <a href={url} rel="noopener">
+                  {sourceLabel(url)} <span class="visually-hidden">post</span> {index + 1}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+
+  <nav class="wrap pager" aria-label="More meetups">
+    {
+      previous ? (
+        <a href={`/archive/${previous.id}/`} rel="prev">
+          <span class="label">← Earlier</span>
+          <span class="name">{previous.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      next && (
+        <a class="next" href={`/archive/${next.id}/`} rel="next">
+          <span class="label">Later →</span>
+          <span class="name">{next.data.title}</span>
+        </a>
+      )
+    }
+  </nav>
+</Base>
+
+<style>
+  .crumb a {
+    text-decoration: none;
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .crumb a::before {
+    content: '← ';
+  }
+
+  .when {
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    margin-bottom: 0.6rem;
+    font-size: var(--step-1);
+    font-weight: 800;
+    font-stretch: 125%;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .body {
+    padding-bottom: clamp(3rem, 8vw, 6rem);
+  }
+
+  .facts {
+    align-self: start;
+  }
+
+  .facts > div {
+    border-top: var(--rule) solid var(--ink);
+    padding-block: 0.7rem 1.1rem;
+  }
+
+  .facts dd {
+    margin-top: 0.4rem;
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .facts li + li {
+    margin-top: 0.7rem;
+  }
+
+  .line {
+    display: block;
+    font-size: var(--step-0);
+    font-weight: 500;
+    line-height: 1.35;
+    margin-top: 0.15rem;
+  }
+
+  .words :global(h2) {
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-stretch: 135%;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    border-top: var(--rule) solid var(--ink);
+    padding-top: 0.7rem;
+  }
+
+  .words :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .words :global(blockquote) {
+    margin: 1em 0 0;
+    padding-left: 1.1rem;
+    border-left: var(--rule) solid var(--ink);
+  }
+
+  /* Posts are quoted line for line, so keep their line breaks. */
+  .words :global(blockquote p) {
+    white-space: pre-line;
+  }
+
+  .words :global(blockquote p + p) {
+    margin-top: 0.9em;
+  }
+
+  .words :global(a) {
+    overflow-wrap: anywhere;
+  }
+
+  .sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.8rem;
+    font-weight: 600;
+  }
+
+  .sources a::after {
+    content: ' ↗';
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    border-top: var(--rule) solid var(--ink);
+    padding-block: 1rem;
+    margin-inline: var(--gutter);
+    padding-inline: 0;
+  }
+
+  .pager a {
+    display: grid;
+    gap: 0.3rem;
+    text-decoration: none;
+  }
+
+  .pager .next {
+    text-align: right;
+  }
+
+  .pager .name {
+    font-size: var(--step-1);
+    font-weight: 900;
+    font-stretch: 125%;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+import SeasonList from '../components/SeasonList.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Upcoming meetups"
+  description="Another Tech Meetup returns in 2027 with three seasonal gatherings in Panama City, Florida: Spring, Summer and Fall. Dates to be announced."
+>
+  <div class="wrap page-head">
+    <h1 class="headline">Three seasons. Three gatherings.</h1>
+    <p class="lede">
+      Another Tech Meetup returns in 2027. We will meet once in Spring, once in Summer and once in
+      Fall. We take winters off.
+    </p>
+  </div>
+
+  <section class="section wrap" aria-labelledby="seasons-title">
+    <div class="section-head">
+      <h2 id="seasons-title" class="label">2027</h2>
+      <p class="label">Dates to be announced</p>
+    </div>
+    <SeasonList />
+  </section>
+
+  <section class="section wrap" aria-labelledby="know-title">
+    <div class="section-head">
+      <h2 id="know-title" class="label">What we know so far</h2>
+    </div>
+    <div class="prose">
+      <p>
+        Dates and places have not been set yet. When they are, they will appear on this page and on
+        our social accounts.
+      </p>
+      <p>
+        Every gathering is open to everyone, regardless of technical experience. If you would like
+        to speak or help put one together, <a href="/get-involved/">here is how to get involved</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="follow-title">
+    <div class="section-head">
+      <h2 id="follow-title" class="label">Hear about dates first</h2>
+    </div>
+    <SocialLinks />
+  </section>
+</Base>

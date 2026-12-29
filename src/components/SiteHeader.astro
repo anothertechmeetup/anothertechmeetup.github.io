@@ -1,0 +1,68 @@
+---
+import { nav, site } from '../data/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+---
+
+<header class="site-header wrap">
+  <a class="wordmark" href="/" aria-current={path === '/' ? 'page' : undefined}>
+    {site.name}
+  </a>
+  <nav aria-label="Main">
+    <ul role="list">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 2rem;
+    padding-block: clamp(0.9rem, 2.2vw, 1.6rem);
+  }
+
+  .wordmark {
+    font-weight: 900;
+    font-stretch: 150%;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem clamp(0.9rem, 2.4vw, 2rem);
+  }
+
+  nav a {
+    display: inline-block;
+    padding-block: 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-stretch: 130%;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    border-bottom: var(--rule) solid transparent;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    border-bottom-color: var(--ink);
+  }
+</style>

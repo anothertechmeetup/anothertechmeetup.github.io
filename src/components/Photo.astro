@@ -1,0 +1,62 @@
+---
+import { Image, getImage } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+  /** The `sizes` attribute: how wide the image is shown at each breakpoint. */
+  sizes?: string;
+  /** Load eagerly when the image is at the top of a page. */
+  eager?: boolean;
+}
+
+const { src, alt, caption, sizes = '(min-width: 60rem) 50vw, 100vw', eager = false } = Astro.props;
+
+const widths = [480, 800, 1200, 1600, 2048].filter((w) => w <= src.width);
+if (widths.length === 0 || widths[widths.length - 1] !== src.width) widths.push(src.width);
+/* The link opens the picture at its full original size, re-encoded at high quality. */
+const full = await getImage({ src, format: 'webp', quality: 90 });
+---
+
+<figure class="photo">
+  <a href={full.src} aria-label={`Open full size: ${alt}`} data-astro-reload>
+    <Image
+      {src}
+      {alt}
+      {widths}
+      {sizes}
+      quality={78}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+    />
+  </a>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .photo {
+    break-inside: avoid;
+  }
+
+  a {
+    display: block;
+    border: var(--rule) solid var(--ink);
+    background: var(--ink);
+  }
+
+  img {
+    width: 100%;
+    transition: opacity 0.2s ease;
+  }
+
+  a:hover img {
+    opacity: 0.88;
+  }
+
+  figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+</style>
