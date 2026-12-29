@@ -5,10 +5,7 @@ time: "7:00 PM"
 venue: "El Weirdo - TacoPub"
 address: "24 Oak Ave, Panama City, FL 32401"
 topics:
-  - "Talk"
-  - "Eat"
-  - "Meet"
-  - "Drink"
+  - "The flyer's to-do list: talk, eat, meet, drink"
 images:
   - src: ../../assets/archive/2023-07-first-meetup/flyer-hand-drawn.png
     alt: "Hand-drawn flyer on lined notebook paper: Another Tech Meetup v2.0.1, Friday July 14, 7:00 pm, El Weirdo, 24 Oak Ave, PC, FL 32401, with a grinning robot, a taco, a coffee mug, a rocket and a to-do list reading talk, eat, meet, drink."
@@ -32,7 +29,7 @@ sources:
 notes: |
   The day, time and venue come from the original hand-drawn flyer, which Sam Rodriguez supplied
   on December 29, 2026. The flyer shows no year: July 14 fell on a Friday in 2023, and Sam sent
-  it in answer to a question about the first meetup. The topics are the flyer's to-do list.
+  it in answer to a question about the first meetup. The topic line quotes the flyer's to-do list: it is what the flyer advertised, not a record of what happened.
   NOT VERIFIED: speakers. The August 4 throwback post says "our first event in July" and nothing more.
   The flyer also reads "v2.0.1" beside the title; what that refers to is not known.
 ---
