@@ -13,9 +13,10 @@ import { nav, site } from '../data/site';
         </ul>
       </div>
       <div>
-        <p class="label">Follow</p>
+        <p class="label">Contact</p>
         <ul role="list">
           {site.social.map((item) => <li><a href={item.url} rel="me noopener">{item.label}</a></li>)}
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
         </ul>
       </div>
       <div>

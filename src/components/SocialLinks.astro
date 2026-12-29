@@ -13,6 +13,12 @@ import { site } from '../data/site';
       </li>
     ))
   }
+  <li>
+    <a href={`mailto:${site.email}`}>
+      <span class="name email">Email</span>
+      <span class="handle">{site.email}</span>
+    </a>
+  </li>
 </ul>
 
 <style>
@@ -48,6 +54,10 @@ import { site } from '../data/site';
   .name::after {
     content: ' ↗';
     font-stretch: 100%;
+  }
+
+  .name.email::after {
+    content: ' →';
   }
 
   .handle {

@@ -7,6 +7,7 @@ export const site = {
   location: 'Panama City, Florida',
   established: 2023,
   returning: 2027,
+  email: 'hello@anothertechmeetup.com',
   social: [
     { label: 'Instagram', handle: '@anothertechmeetup', url: 'https://www.instagram.com/anothertechmeetup/' },
     { label: 'Facebook', handle: 'Another Tech Meetup', url: 'https://www.facebook.com/profile.php?id=100095130699633' },

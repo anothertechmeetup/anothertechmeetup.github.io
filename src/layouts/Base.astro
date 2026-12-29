@@ -37,6 +37,7 @@ const organization = {
   description: site.description,
   foundingDate: String(site.established),
   foundingLocation: { '@type': 'Place', name: site.location },
+  email: site.email,
   sameAs: site.social.map((item) => item.url),
 };
 ---

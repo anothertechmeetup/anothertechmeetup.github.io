@@ -3,8 +3,10 @@ title: "Embracing the AI Revolution"
 date: 2023-08-18
 time: "7:00 PM"
 venue: "My Space Downtown, then El Weirdo - TacoPub"
-address: "97 W Oak (My Space Downtown) and 24 Oak Ave (El Weirdo - TacoPub), Panama City, FL"
+address: "97 Oak Ave (My Space Downtown) and 24 Oak Ave (El Weirdo - TacoPub), Panama City, FL"
 speakers:
+  - name: "Sam Rodriguez"
+    role: "Founder. Gave “Midjourney: Navigating the AI Landscape”."
   - name: "Sammie Walker"
     role: "Junior software engineer. Announced a talk on AI prompting."
   - name: "Erica"
@@ -55,7 +57,7 @@ sources:
 # Maintainer notes from the archive research. Not shown on the site.
 notes: |
   NOT VERIFIED:
-  - Who gave the Midjourney talk. The recap's line ends "with" and the name is missing in the original post.
+  - CONFIRMED by Sam Rodriguez on December 29, 2026: he gave the Midjourney talk (the recap's line ends "with" and the name is missing in the original post). He also asked that Erica's and Noelle's surnames stay off, and that the address read 97 Oak Ave.
   - Which talk Sammie gave. Sammie announced "AI prompting", which most likely is "Prompt Engineering Best Practices", but no post says so outright.
   - Erica's and Noelle's surnames. The posts use first names only.
   - Which person in each photo is which speaker. Photo 3 shows the "Non-Techie Perspective" title slide, so it is that talk.
