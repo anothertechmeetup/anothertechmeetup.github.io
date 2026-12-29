@@ -40,10 +40,6 @@ images:
     alt: "Portrait card reading 'Sammie Walker' on the orange Another Tech Meetup background."
     kind: graphic
     caption: "Posted August 15, 2023 with Sammie's introduction."
-  - src: ../../assets/archive/2023-08-18-embracing-the-ai-revolution/speaker-card-erica.jpg
-    alt: "Portrait card reading 'Erica' on the orange Another Tech Meetup background."
-    kind: graphic
-    caption: "Posted September 2, 2023 with Erica's follow-up to her talk."
 sources:
   - https://www.facebook.com/permalink.php?story_fbid=pfbid0364U7Sug57RsYrwzFgZ1i4WkaUsfSSAS7rZmYSCmLLwYiq3itBxdRwwFMruJ3Xx4Fl&id=100095130699633
   - https://www.instagram.com/anothertechmeetup/p/CwnOk33tV3l/
@@ -57,6 +53,7 @@ sources:
 # Maintainer notes from the archive research. Not shown on the site.
 notes: |
   NOT VERIFIED:
+  - Erica's portrait card (speaker-card-erica.jpg) is deliberately not published: Sam asked on December 29, 2026 to leave it off. Do not add it back without asking.
   - CONFIRMED by Sam Rodriguez on December 29, 2026: he gave the Midjourney talk (the recap's line ends "with" and the name is missing in the original post). He also asked that Erica's and Noelle's surnames stay off, and that the address read 97 Oak Ave.
   - Which talk Sammie gave. Sammie announced "AI prompting", which most likely is "Prompt Engineering Best Practices", but no post says so outright.
   - Erica's and Noelle's surnames. The posts use first names only.

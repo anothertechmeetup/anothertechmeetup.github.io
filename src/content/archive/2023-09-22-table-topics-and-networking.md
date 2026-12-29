@@ -17,6 +17,7 @@ images:
   - src: ../../assets/archive/2023-09-22-table-topics-and-networking/banner-guest-speaker-landon-mccoy.jpg
     alt: "Orange banner: ATM Presents Another Tech Meetup, 9/22/2023, 97 Oak Ave, doors open at 7pm, guest speaker Landon McCoy from Chaos Audio."
     kind: graphic
+    caption: "An early banner. Landon McCoy spoke at the October 20 meetup."
 sources:
   - https://www.instagram.com/anothertechmeetup/p/CxRHUSJMRva/
   - https://www.facebook.com/photo/?fbid=145434008637622
@@ -25,7 +26,7 @@ sources:
 # Maintainer notes from the archive research. Not shown on the site.
 notes: |
   NOT VERIFIED:
-  - Whether Landon McCoy of Chaos Audio spoke at this meetup. A Facebook cover banner uploaded September 2, 2023 names him as guest speaker for 9/22, but the September 16 announcement describes a Table Topics session with no speaker, and he is billed again for October 20. Speakers are left out of frontmatter for that reason.
+  - CONFIRMED by Sam Rodriguez on December 29, 2026: Landon McCoy spoke on October 20, 2023, not at this meetup. Background: A Facebook cover banner uploaded September 2, 2023 names him as guest speaker for 9/22, but the September 16 announcement describes a Table Topics session with no speaker, and he is billed again for October 20. Speakers are left out of frontmatter for that reason.
   - No recap post or photographs of this meetup were found.
 ---
 
