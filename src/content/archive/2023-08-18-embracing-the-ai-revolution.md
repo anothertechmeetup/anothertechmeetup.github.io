@@ -22,8 +22,14 @@ images:
   - src: ../../assets/archive/2023-08-18-embracing-the-ai-revolution/photo-01-talk-at-lectern.jpg
     alt: "A presenter working on a laptop at a My Space Downtown lectern with a projected screen behind him."
     kind: photo
+  - src: ../../assets/archive/2023-08-18-embracing-the-ai-revolution/photo-02-talk-brain-slide.jpg
+    alt: "A presenter speaking beside a My Space Downtown lectern, with a slide of a brain-shaped tree on the screen."
+    kind: photo
   - src: ../../assets/archive/2023-08-18-embracing-the-ai-revolution/photo-04-after-meetup-table.jpg
     alt: "Attendees laughing around a table of drinks after the talks."
+    kind: photo
+  - src: ../../assets/archive/2023-08-18-embracing-the-ai-revolution/photo-05-after-meetup-group.jpg
+    alt: "A large group of attendees crowded around a restaurant table, smiling up at the camera."
     kind: photo
   - src: ../../assets/archive/2023-08-18-embracing-the-ai-revolution/speaker-card-sammie-walker.jpg
     alt: "Portrait card reading 'Sammie Walker' on the orange Another Tech Meetup background."
@@ -41,10 +47,10 @@ sources:
   - https://www.facebook.com/photo/?fbid=134977496349940
 # Maintainer notes from the archive research. Not shown on the site.
 notes: |
-  One of the three talks' presenters, and the three photographs that show or may show them, are
-  withheld from the site at Sam Rodriguez's request (December 29, 2026) until he has spoken with
-  them. Their details are kept in the archive research record, not here. Do not add them back
-  without asking Sam.
+  One of the three talks' presenters is not to be featured on the site until Sam Rodriguez has
+  spoken with them (his request, December 29, 2026). Their name, quote, portrait card and the
+  photograph of their talk are withheld; they may appear in other photographs. Their details are
+  kept in the archive research record, not here. Do not add them back without asking Sam.
   Confirmed by Sam: he gave the Midjourney talk (the recap's line ends "with" and the name is
   missing in the original post), surnames stay off, and the address reads 97 Oak Ave.
   NOT VERIFIED: which talk Sammie gave. Sammie announced "AI prompting", which most likely is
