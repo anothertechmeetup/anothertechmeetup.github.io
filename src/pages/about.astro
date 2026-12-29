@@ -2,7 +2,7 @@
 import Photo from '../components/Photo.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import Base from '../layouts/Base.astro';
-import { hostCardImage } from '../data/brand';
+import { hostCardImage, sammieCardImage } from '../data/brand';
 import { site } from '../data/site';
 ---
 
@@ -14,7 +14,8 @@ import { site } from '../data/site';
     <h1 class="headline">You don't have to work in technology to be curious about it.</h1>
     <p class="lede">
       Another Tech Meetup is an independent technology community, founded in Panama City, Florida,
-      in 2023. It is open to everyone, regardless of technical experience.
+      in 2023 by Sam Rodriguez and Sammie Walker. It is open to everyone, regardless of technical
+      experience.
     </p>
   </div>
 
@@ -33,7 +34,7 @@ import { site } from '../data/site';
 
   <section class="section wrap" aria-labelledby="words-title">
     <div class="section-head">
-      <h2 id="words-title" class="label">In our own words</h2>
+      <h2 id="words-title" class="label">The founders, in their own words</h2>
       <p class="label">From 2023</p>
     </div>
     <div class="split">
@@ -41,8 +42,14 @@ import { site } from '../data/site';
         <Photo
           src={hostCardImage}
           alt='Portrait card reading "Sam Rodriguez" on the orange Another Tech Meetup background.'
-          caption="Sam Rodriguez, founder. Posted August 5, 2023."
-          sizes="(min-width: 52rem) 28vw, 70vw"
+          caption="Sam Rodriguez, co-founder. Posted August 5, 2023."
+          sizes="(min-width: 52rem) 18vw, 45vw"
+        />
+        <Photo
+          src={sammieCardImage}
+          alt='Portrait card reading "Sammie Walker" on the orange Another Tech Meetup background.'
+          caption="Sammie Walker, co-founder. Posted August 15, 2023."
+          sizes="(min-width: 52rem) 18vw, 45vw"
         />
       </div>
       <div class="quotes">
@@ -54,7 +61,7 @@ import { site } from '../data/site';
             </p>
           </blockquote>
           <figcaption>
-            Sam Rodriguez, founder,
+            Sam Rodriguez, co-founder,{' '}
             <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0rqvX1c68KK6kuERcYibaTJmhJjqhu2JyzFZ5PYEqEAhBN5NpsiZzKxAaGBM7ibPml&id=100095130699633">August 5, 2023</a>
           </figcaption>
         </figure>
@@ -67,7 +74,7 @@ import { site } from '../data/site';
             </p>
           </blockquote>
           <figcaption>
-            Vision statement,
+            Vision statement,{' '}
             <a href="https://www.instagram.com/anothertechmeetup/p/CvsPKuktZei/">August 8, 2023</a>
           </figcaption>
         </figure>
@@ -79,7 +86,7 @@ import { site } from '../data/site';
             </p>
           </blockquote>
           <figcaption>
-            Sammie Walker,
+            Sammie Walker, co-founder,{' '}
             <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0kZbfyWHyGxdfCrncoxXngZZFeyNftkX93SQZHjrdXDymkAghy9vH5xTgN58HVKvjl&id=100095130699633">August 15, 2023</a>
           </figcaption>
         </figure>
@@ -134,7 +141,7 @@ import { site } from '../data/site';
     </div>
     <div class="prose">
       <p>
-        In {site.interview.year}, {site.interview.publisher} featured founder Sam Rodriguez on its
+        In {site.interview.year}, {site.interview.publisher} featured co-founder Sam Rodriguez on its
         blog in a piece by {site.interview.author}. In it he talks about building up a group of
         local tech people through Another Tech Meetup, which was then meeting every month in the
         event space at My Space Downtown.
@@ -164,7 +171,11 @@ import { site } from '../data/site';
   }
 
   .portrait {
-    max-width: 22rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.8rem, 2vw, 1.5rem);
+    align-content: start;
+    max-width: 34rem;
   }
 
   .quotes {

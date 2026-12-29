@@ -1,5 +1,6 @@
 import cover from '../assets/archive/misc/cover-stay-tuned.jpg';
 import hostCard from '../assets/archive/misc/host-card-sam-rodriguez.jpg';
+import sammieCard from '../assets/archive/2023-08-18-embracing-the-ai-revolution/speaker-card-sammie-walker.jpg';
 import logo from '../assets/archive/misc/logo-profile-picture.jpg';
 import vision from '../assets/archive/misc/vision-thumbs-up.jpg';
 import welcome from '../assets/archive/misc/welcome-graphic.jpg';
@@ -34,3 +35,4 @@ export const brandGraphics = [
 ];
 
 export const hostCardImage = hostCard;
+export const sammieCardImage = sammieCard;
