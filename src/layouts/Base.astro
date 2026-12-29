@@ -36,6 +36,7 @@ const organization = {
   url: Astro.site?.href,
   description: site.description,
   foundingDate: String(site.established),
+  founder: site.founders.map((name) => ({ '@type': 'Person', name })),
   foundingLocation: { '@type': 'Place', name: site.location },
   email: site.email,
   sameAs: site.social.map((item) => item.url),

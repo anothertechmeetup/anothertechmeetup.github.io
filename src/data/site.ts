@@ -5,6 +5,7 @@ export const site = {
   description:
     'Another Tech Meetup is an independent technology community founded in Panama City, Florida, in 2023. Returning in 2027 with three seasonal gatherings: Spring, Summer and Fall. Open to everyone.',
   location: 'Panama City, Florida',
+  founders: ['Sam Rodriguez', 'Sammie Walker'],
   established: 2023,
   returning: 2027,
   email: 'hello@anothertechmeetup.com',

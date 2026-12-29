@@ -6,9 +6,9 @@ venue: "My Space Downtown, then El Weirdo - TacoPub"
 address: "97 Oak Ave (My Space Downtown) and 24 Oak Ave (El Weirdo - TacoPub), Panama City, FL"
 speakers:
   - name: "Sam Rodriguez"
-    role: "Founder. Gave “Midjourney: Navigating the AI Landscape”."
+    role: "Co-founder. Gave “Midjourney: Navigating the AI Landscape”."
   - name: "Sammie Walker"
-    role: "Junior software engineer. Announced a talk on AI prompting."
+    role: "Co-founder. Announced a talk on AI prompting."
   - name: "Noelle"
     role: "Co-presented “Non-Techie Perspective”"
 topics:
