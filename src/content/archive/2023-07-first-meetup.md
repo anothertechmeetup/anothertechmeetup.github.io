@@ -1,8 +1,19 @@
 ---
 title: "The first Another Tech Meetup"
-dateText: "July 2023"
-sortDate: 2023-07-01
+date: 2023-07-14
+time: "7:00 PM"
+venue: "El Weirdo - TacoPub"
+address: "24 Oak Ave, Panama City, FL 32401"
+topics:
+  - "Talk"
+  - "Eat"
+  - "Meet"
+  - "Drink"
 images:
+  - src: ../../assets/archive/2023-07-first-meetup/flyer-hand-drawn.png
+    alt: "Hand-drawn flyer on lined notebook paper: Another Tech Meetup v2.0.1, Friday July 14, 7:00 pm, El Weirdo, 24 Oak Ave, PC, FL 32401, with a grinning robot, a taco, a coffee mug, a rocket and a to-do list reading talk, eat, meet, drink."
+    kind: graphic
+    caption: "The original hand-drawn flyer, supplied by Sam Rodriguez."
   - src: ../../assets/archive/2023-07-first-meetup/photo-01-crowd-mingling.jpg
     alt: "A dozen people with name tags standing and talking in a brightly painted room with a large mural."
     kind: photo
@@ -19,8 +30,11 @@ sources:
   - https://www.facebook.com/photo/?fbid=117779214736435
 # Maintainer notes from the archive research. Not shown on the site.
 notes: |
-  NOT VERIFIED (left out of frontmatter): the exact day in July 2023, the venue, speakers and topics.
-  The only source is the August 4 throwback post, which says "our first event in July" and nothing more.
+  The day, time and venue come from the original hand-drawn flyer, which Sam Rodriguez supplied
+  on December 29, 2026. The flyer shows no year: July 14 fell on a Friday in 2023, and Sam sent
+  it in answer to a question about the first meetup. The topics are the flyer's to-do list.
+  NOT VERIFIED: speakers. The August 4 throwback post says "our first event in July" and nothing more.
+  The flyer also reads "v2.0.1" beside the title; what that refers to is not known.
 ---
 
 > Throwback to our first event in July! 🌟💻 An unforgettable meetup where we connected, learned and shared our passions! Grateful to all the attendees for making it a resounding success!
